@@ -1,18 +1,24 @@
-import type { MetadataRoute } from "next";
+import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://replaykit.threestack.io",
+      url: 'https://replaykit.io',
       lastModified: new Date(),
-      changeFrequency: "weekly",
+      changeFrequency: 'weekly',
       priority: 1,
     },
     {
-      url: "https://replaykit.threestack.io/dashboard",
+      url: 'https://replaykit.io/pricing',
       lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://replaykit.io/login',
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
       priority: 0.5,
     },
-  ];
+  ]
 }
