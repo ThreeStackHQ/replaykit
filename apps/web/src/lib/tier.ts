@@ -1,11 +1,23 @@
 export type Plan = "free" | "starter" | "pro";
 
-const TIER_LIMITS: Record<Plan, { sessions: number; retentionDays: number; sites: number }> = {
-  free:    { sessions: 1_000,  retentionDays: 7,  sites: 1  },
-  starter: { sessions: 10_000, retentionDays: 30, sites: 3  },
-  pro:     { sessions: 100_000, retentionDays: 90, sites: Infinity },
+export const TIER_LIMITS: Record<
+  Plan,
+  { sessions: number; retention: number; sites: number }
+> = {
+  free:    { sessions: 500,      retention: 7,  sites: 3 },
+  starter: { sessions: 5_000,    retention: 30, sites: 10 },
+  pro:     { sessions: Infinity, retention: 90, sites: Infinity },
 };
 
 export function getLimits(plan: string) {
-  return TIER_LIMITS[(plan as Plan) ?? "free"] ?? TIER_LIMITS.free;
+  const p = (["free", "starter", "pro"].includes(plan) ? plan : "free") as Plan;
+  return TIER_LIMITS[p];
+}
+
+/** Returns expiresAt Date based on plan retention */
+export function getExpiresAt(plan: string): Date {
+  const { retention } = getLimits(plan);
+  const d = new Date();
+  d.setDate(d.getDate() + retention);
+  return d;
 }
