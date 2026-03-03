@@ -1,0 +1,30 @@
+{
+  "name": "@replaykit/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@auth/drizzle-adapter": "^1.0.0",
+    "@replaykit/db": "workspace:*",
+    "drizzle-orm": "^0.30.0",
+    "next": "14.2.0",
+    "next-auth": "5.0.0-beta.19",
+    "postgres": "^3.4.3",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "resend": "^3.2.0",
+    "stripe": "^15.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5.0.0"
+  }
+}

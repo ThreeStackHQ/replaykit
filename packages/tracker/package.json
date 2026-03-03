@@ -1,0 +1,14 @@
+{
+  "name": "@replaykit/tracker",
+  "version": "0.1.0",
+  "description": "ReplayKit session recorder — thin rrweb wrapper",
+  "main": "./dist/tracker.iife.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "typescript": "^5.0.0"
+  }
+}
